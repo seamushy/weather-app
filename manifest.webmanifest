@@ -1,28 +1,50 @@
-
 {
   "name": "活力天气",
   "short_name": "活力天气",
-  "description": "活泼风格的多城市天气预报，支持主题定制",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fecfef",
-  "theme_color": "#ff6b8a",
-  "lang": "zh-CN",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "./launchericon-48x48.png",
+      "type": "image/png",
+      "sizes": "48x48"
+    },
+    {
+      "src": "./launchericon-72X72.png",
+      "type": "image/png",
+      "sizes": "72X72"
+    },
+    {
+      "src": "./launchericon-144x144.png",
+      "type": "image/png",
+      "sizes": "144x144"
+    },
+    {
+      "src": "./launchericon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+
+    },
+    {
+      "src": "./launchericon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    },
+  ],
+  "prefer_related_applications": true,
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.github.android",
+      "id": "com.github.android"
     }
   ],
-  "theme_color": "#23f9c0",
-  "background_color": "#5b9eef",
-  "id": "seamushy-weather-app",
-  "description": "My first app - weather",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "id": "活力天气",
+  "description": "活力天气",
   "dir": "auto",
   "lang": "zh",
-  "orientation": "any",
   "categories": [
     "weather"
   ]
