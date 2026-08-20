@@ -1,0 +1,18 @@
+{
+  "name": "活力天气",
+  "short_name": "活力天气",
+  "description": "活泼风格的多城市天气预报，支持主题定制",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fecfef",
+  "theme_color": "#ff6b8a",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

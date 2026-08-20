@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" id="metaTheme" content="#ff6b8a">
+  <meta name="description" content="活泼风格的多城市天气预报，支持主题定制">
+  <title>活力天气</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="candy">
+
+  <header class="topbar">
+    <div class="city-bar" id="cityBar"></div>
+    <div class="top-actions">
+      <button id="btnSearch" class="icon-btn" title="添加城市" aria-label="添加城市">🔍</button>
+      <button id="btnRefresh" class="icon-btn" title="刷新" aria-label="刷新">🔄</button>
+      <button id="btnSettings" class="icon-btn" title="界面定制" aria-label="界面定制">🎨</button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 空状态：还没有城市时 -->
+    <section id="emptyState" class="empty-state hidden">
+      <div class="empty-emoji">🌈</div>
+      <h2>添加你的第一个城市</h2>
+      <p>搜索城市或使用定位，马上开始查看天气</p>
+      <div class="empty-actions">
+        <button id="btnEmptySearch" class="primary-btn">🔍 搜索城市</button>
+        <button id="btnEmptyLocate" class="ghost-btn">📍 使用定位</button>
+      </div>
+    </section>
+
+    <!-- 天气内容 -->
+    <section id="weatherView" class="hidden">
+
+      <div class="current-card">
+        <div class="current-top">
+          <div class="current-title">
+            <h1 id="cityName">--</h1>
+            <p id="curDesc" class="desc">--</p>
+          </div>
+          <div class="cur-emoji" id="curEmoji">🌤️</div>
+        </div>
+        <div class="cur-temp" id="curTemp">--°</div>
+        <div class="cur-metrics">
+          <span class="metric">体感 <b id="curFeels">--</b></span>
+          <span class="metric">湿度 <b id="curHumidity">--</b></span>
+          <span class="metric">风速 <b id="curWind">--</b></span>
+        </div>
+        <div class="sun-times">
+          <span>🌅 日出 <b id="sunrise">--</b></span>
+          <span>🌇 日落 <b id="sunset">--</b></span>
+        </div>
+        <div class="updated" id="updatedAt"></div>
+      </div>
+
+      <section class="card">
+        <h2 class="card-title">24 小时预报</h2>
+        <div class="hourly-scroll" id="hourlyScroll"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">未来 7 天</h2>
+        <ul class="daily-list" id="dailyList"></ul>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- 搜索弹层 -->
+  <div class="overlay hidden" id="searchOverlay">
+    <div class="sheet">
+      <div class="sheet-header">
+        <h2>添加城市</h2>
+        <button class="icon-btn" data-close="searchOverlay">✕</button>
+      </div>
+      <input id="searchInput" type="search" placeholder="输入城市名，如：北京、上海、杭州" autocomplete="off">
+      <ul class="search-results" id="searchResults">
+        <li class="search-hint">输入关键词搜索城市</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 设置弹层 -->
+  <div class="overlay hidden" id="settingsOverlay">
+    <div class="sheet">
+      <div class="sheet-header">
+        <h2>界面定制</h2>
+        <button class="icon-btn" data-close="settingsOverlay">✕</button>
+      </div>
+
+      <div class="theme-section">
+        <h3>预设主题</h3>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+
+      <div class="theme-section">
+        <h3>自定义配色</h3>
+        <div class="color-rows" id="colorRows">
+          <label class="color-row">背景起始色 <input type="color" id="colorBg1" value="#ff9a9e"></label>
+          <label class="color-row">背景结束色 <input type="color" id="colorBg2" value="#fecfef"></label>
+          <label class="color-row">强调色 <input type="color" id="colorAccent" value="#ff6b8a"></label>
+          <label class="color-row">卡片底色 <input type="color" id="colorCard" value="#ffffff"></label>
+        </div>
+      </div>
+
+      <div class="theme-section dark-row">
+        <span>🌙 暗色模式</span>
+        <label class="switch">
+          <input type="checkbox" id="darkToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="theme-section">
+        <h3>管理城市</h3>
+        <ul class="city-manage" id="cityManage"></ul>
+        <button id="btnManageAdd" class="ghost-btn full">＋ 添加城市</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
